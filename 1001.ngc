@@ -1,0 +1,45 @@
+%
+(1001)
+#<_max_rpm> = 10000
+G90 G97
+
+
+
+o100 repeat [5]
+M3 S[0.5 * #<_max_rpm>]       (Spindle ON clockwise at 0.5 n_max)
+G4 P20         (Dwell for 20 seconds)
+M5             (Spindle OFF)
+G4 P120        (Dwell for 120 seconds / 2 minutes)
+o100 endrepeat
+
+o101 repeat [5]
+M3 S[0.75 * #<_max_rpm>]       (Spindle ON clockwise at 0.75 n_max)
+G4 P20         (Dwell for 20 seconds)
+M5             (Spindle OFF)
+G4 P120        (Dwell for 120 seconds / 2 minutes)
+o101 endrepeat
+
+o102 repeat [5]
+M3 S[1 * #<_max_rpm>]       (Spindle ON clockwise at n_max)
+G4 P20         (Dwell for 20 seconds)
+M5             (Spindle OFF)
+G4 P120        (Dwell for 120 seconds / 2 minutes)
+o102 endrepeat
+
+o103 repeat [10]
+M3 S[1 * #<_max_rpm>]       (Spindle ON clockwise at n_max)
+G4 P30         (Dwell for 30 seconds)
+M5             (Spindle OFF)
+G4 P120        (Dwell for 120 seconds / 2 minutes)
+o103 endrepeat
+
+o104 repeat [10]
+M3 S[1 * #<_max_rpm>]       (Spindle ON clockwise at n_max)
+G4 P60         (Dwell for 60 seconds)
+M5             (Spindle OFF)
+G4 P60        (Dwell for 60 seconds / 1 minutes)
+o104 endrepeat
+
+
+M30
+%
